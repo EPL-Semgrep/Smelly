@@ -1,0 +1,79 @@
+rules:
+  - id: sql-injection
+    patterns:
+      - pattern-either:
+          - pattern: `SELECT * FROM $TABLE WHERE $FIELD = ${...$VAR}`
+          - pattern: `INSERT INTO $TABLE VALUES ('${...$VAR}')`
+          - pattern: `UPDATE $TABLE SET $FIELD = '${...$VAR}'`
+          - pattern: `DELETE FROM $TABLE WHERE $FIELD = ${...$VAR}`
+    message: SQL injection vulnerability detected
+    languages: [javascript]
+    severity: ERROR
+
+  - id: xss-vulnerability
+    patterns:
+      - pattern-either:
+          - pattern: `res.send($HTML)`
+          - pattern: `document.write($VAR)`
+          - pattern: `innerHTML = $VAR`
+    message: XSS vulnerability detected
+    languages: [javascript]
+    severity: ERROR
+
+  - id: hardcoded-secrets
+    patterns:
+      - pattern-either:
+          - pattern: `password = "..."`
+          - pattern: `apiKey = "..."`
+          - pattern: `secret = "..."`
+          - pattern: `token = "..."`
+    message: Hardcoded secret detected
+    languages: [javascript]
+    severity: ERROR
+
+  - id: weak-crypto
+    patterns:
+      - pattern-either:
+          - pattern: `crypto.createHash('md5')`
+          - pattern: `crypto.createHash('sha1')`
+          - pattern: `Math.random()`
+    message: Weak cryptographic practice detected
+    languages: [javascript]
+    severity: WARNING
+
+  - id: command-injection
+    patterns:
+      - pattern-either:
+          - pattern: `exec($COMMAND)`
+          - pattern: `spawn($COMMAND)`
+    message: Command injection vulnerability detected
+    languages: [javascript]
+    severity: ERROR
+
+  - id: path-traversal
+    patterns:
+      - pattern-either:
+          - pattern: `fs.readFileSync($PATH)`
+          - pattern: `fs.writeFileSync($PATH)`
+    message: Path traversal vulnerability detected
+    languages: [javascript]
+    severity: ERROR
+
+  - id: unsafe-eval
+    patterns:
+      - pattern-either:
+          - pattern: `eval($CODE)`
+          - pattern: `Function($CODE)`
+    message: Unsafe eval usage detected
+    languages: [javascript]
+    severity: ERROR
+
+  - id: missing-validation
+    patterns:
+      - pattern-either:
+          - pattern: `req.body.$FIELD`
+          - pattern: `req.query.$FIELD`
+          - pattern: `req.params.$FIELD`
+    message: Missing input validation
+    languages: [javascript]
+    severity: WARNING

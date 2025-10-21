@@ -1,0 +1,18 @@
+{
+  "database": {
+    "host": "localhost",
+    "user": "root",
+    "password": "admin123",
+    "database": "smelly_db"
+  },
+  "api": {
+    "key": "sk-1234567890abcdef",
+    "secret": "secret123",
+    "token": "token456"
+  },
+  "admin": {
+    "username": "admin",
+    "password": "admin123",
+    "email": "admin@example.com"
+  }
+}
